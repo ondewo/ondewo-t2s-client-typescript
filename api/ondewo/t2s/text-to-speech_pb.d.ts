@@ -456,6 +456,21 @@ export class StreamingSynthesizeResponse extends jspb.Message {
   getSampleRate(): number;
   setSampleRate(value: number): StreamingSynthesizeResponse;
 
+  getTextStartChar(): number;
+  setTextStartChar(value: number): StreamingSynthesizeResponse;
+  hasTextStartChar(): boolean;
+  clearTextStartChar(): StreamingSynthesizeResponse;
+
+  getTextEndChar(): number;
+  setTextEndChar(value: number): StreamingSynthesizeResponse;
+  hasTextEndChar(): boolean;
+  clearTextEndChar(): StreamingSynthesizeResponse;
+
+  getWordTimingsList(): Array<WordTiming>;
+  setWordTimingsList(value: Array<WordTiming>): StreamingSynthesizeResponse;
+  clearWordTimingsList(): StreamingSynthesizeResponse;
+  addWordTimings(value?: WordTiming, index?: number): WordTiming;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): StreamingSynthesizeResponse.AsObject;
   static toObject(includeInstance: boolean, msg: StreamingSynthesizeResponse): StreamingSynthesizeResponse.AsObject;
@@ -474,7 +489,70 @@ export namespace StreamingSynthesizeResponse {
     config?: RequestConfig.AsObject;
     normalizedText: string;
     sampleRate: number;
+    textStartChar?: number;
+    textEndChar?: number;
+    wordTimingsList: Array<WordTiming.AsObject>;
   };
+
+  export enum TextStartCharCase {
+    _TEXT_START_CHAR_NOT_SET = 0,
+    TEXT_START_CHAR = 9,
+  }
+
+  export enum TextEndCharCase {
+    _TEXT_END_CHAR_NOT_SET = 0,
+    TEXT_END_CHAR = 10,
+  }
+}
+
+export class WordTiming extends jspb.Message {
+  constructor();
+  constructor(opt_data?: WordTiming.AsObject);
+  getWord(): string;
+  setWord(value: string): WordTiming;
+
+  getStartTimeInS(): number;
+  setStartTimeInS(value: number): WordTiming;
+
+  getEndTimeInS(): number;
+  setEndTimeInS(value: number): WordTiming;
+
+  getTextStartChar(): number;
+  setTextStartChar(value: number): WordTiming;
+  hasTextStartChar(): boolean;
+  clearTextStartChar(): WordTiming;
+
+  getTextEndChar(): number;
+  setTextEndChar(value: number): WordTiming;
+  hasTextEndChar(): boolean;
+  clearTextEndChar(): WordTiming;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): WordTiming.AsObject;
+  static toObject(includeInstance: boolean, msg: WordTiming): WordTiming.AsObject;
+  static serializeBinaryToWriter(message: WordTiming, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): WordTiming;
+  static deserializeBinaryFromReader(message: WordTiming, reader: jspb.BinaryReader): WordTiming;
+}
+
+export namespace WordTiming {
+  export type AsObject = {
+    word: string;
+    startTimeInS: number;
+    endTimeInS: number;
+    textStartChar?: number;
+    textEndChar?: number;
+  };
+
+  export enum TextStartCharCase {
+    _TEXT_START_CHAR_NOT_SET = 0,
+    TEXT_START_CHAR = 4,
+  }
+
+  export enum TextEndCharCase {
+    _TEXT_END_CHAR_NOT_SET = 0,
+    TEXT_END_CHAR = 5,
+  }
 }
 
 export class NormalizeTextRequest extends jspb.Message {
